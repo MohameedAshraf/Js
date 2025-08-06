@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الة حاسبة بسيطة</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class=" bg-white  w-[500px] p-6 text-center rounded-lg   ">
+        <h2 class="text-blue-600 text-2xl font-bold my-4 ">آلة حاسبة</h2>
+
+        <form id="form">
+            <div class="flex justify-center items-center gap-8 flex-row-reverse ">
+                <input class="border border-gray-300 rounded px-3 py-2 text-right w-[120px] " type="number" id="num1" placeholder="الرقم الأول">
+
+                <select class="border border-gray-300 rounded px-2 py-2  " id="operation">
+                    <option value="+">(+)</option>
+                    <option value="-">(-)</option>
+                    <option value="*">(*)</option>
+                    <option value="/">(/)</option>
+                </select>
+
+                <input class="border border-gray-300 rounded px-3 py-2 text-right w-[120px] "  type="number" id="num2" placeholder="الرقم الثاني">
+            </div>
+            <button type="submit" onclick="calculate(event)" class="bg-blue-600 rounded text-white px-4 py-2 my-6 hover:bg-blue-800 w-full" >احسب</button>
+        </form>
+    </div>
+    
+</body>
+<script>
+        function calculate(event){
+            event.preventDefault();
+            const num1= Number(document.getElementById("num1").value);
+            const num2= Number(document.getElementById("num2").value);
+            const oprater =document.getElementById("operation").value;
+
+            let result;
+            switch (oprater) {
+                case "+": 
+                result = num1 + num2;
+                break;
+
+                case "-":
+                result = num1 - num2;
+                break;
+
+                case "*":
+                result = num1 * num2;
+                break;
+
+                case "/":
+                result = num1 / num2;
+                break;
+
+                default:
+                result ="عملية غير صالحة";
+            }
+
+            alert("النتيجة:" + result);
+        }
+    </script>
+
+</html>
